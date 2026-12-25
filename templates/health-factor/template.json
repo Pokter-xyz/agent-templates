@@ -1,0 +1,13 @@
+{
+  "name": "Health factor",
+  "category": "health-factor",
+  "summary": "How close a Venus loan is to liquidation, and what brings it back.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.1",
+  "reads": ["Venus Core Pool"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": { "Venus Comptroller": "0xfD36E2c2a6789Db23113685031d7F16329158384" }
+  }
+}
