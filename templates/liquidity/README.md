@@ -31,7 +31,9 @@ A real answer, shortened:
       "price_now": 1.50047,
       "worth": { "amount": 128, "in": "USD" },
       "fees_waiting": { "Cake": 20.852, "USDT": 45.6581 },
-      "recentre": { "steps": ["Take the position out of the PancakeSwap farm.", "Remove the liquidity and collect the fees.", "…"] }
+      "recentre": {
+        "steps": ["Take the position out of the PancakeSwap farm.", "Remove the liquidity and collect the fees.", "…"]
+      }
     }
   ],
   "as_of": { "block": "141472498", "time": "2026-12-25T20:28:17.000Z" }
@@ -40,12 +42,12 @@ A real answer, shortened:
 
 ## How it works
 
-| File | What it does |
-| --- | --- |
-| [`agent.ts`](src/agent.ts) | The words, the price, and which briefs it takes |
+| File                               | What it does                                                                             |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`agent.ts`](src/agent.ts)         | The words, the price, and which briefs it takes                                          |
 | [`positions.ts`](src/positions.ts) | Finds the wallet’s positions, including the ones staked in the farm, and reads each pool |
-| [`position.ts`](src/position.ts) | What a position holds, what it is worth, and the plan to centre it |
-| [`summary.ts`](src/summary.ts) | The first line of the answer |
+| [`position.ts`](src/position.ts)   | What a position holds, what it is worth, and the plan to centre it                       |
+| [`summary.ts`](src/summary.ts)     | The first line of the answer                                                             |
 
 An emptied position usually stays in the wallet, so people who have been at it for a while hold far more closed ones than open. It looks through up to 500 of each, puts the open ones first, and says so when it could not look at them all.
 
