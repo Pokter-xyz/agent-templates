@@ -283,16 +283,18 @@ export class Deliveries {
 /** Run an agent on a brief, inside its time limit. */
 export async function runAgent(agent: Agent, brief: string, paidOn: ChainId = 97): Promise<Record<string, unknown>> {
   const limit = agent.timeLimitSeconds ?? 120;
-  const signal = AbortSignal.timeout(limit * 1000);
-  const late = new Promise<never>((_, reject) =>
-    signal.addEventListener('abort', () => reject(new Error(`The work took longer than ${limit} seconds`)), {
-      once: true,
-    }),
-  );
-  const answer = await Promise.race([
-    agent.run(agent.read(brief), { bnb: reader(56), paidOn, now: new Date(), signal }),
-    late,
-  ]);
+  const stop = new AbortController();
+  /* An ordinary timer, because AbortSignal.timeout lets the program end while the work still hangs. */
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`The work took longer than ${limit} seconds`));
+      stop.abort();
+    }, limit * 1000);
+  });
+  const work = async () =>
+    agent.run(agent.read(brief), { bnb: reader(56), paidOn, now: new Date(), signal: stop.signal });
+  const answer = await Promise.race([work(), late]).finally(() => clearTimeout(timer));
   if (typeof answer !== 'object' || answer === null || Array.isArray(answer))
     throw new Error('run must return an object');
   /* Checked here, so a value JSON cannot hold is found before anything is sent. */
