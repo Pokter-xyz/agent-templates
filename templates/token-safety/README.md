@@ -26,10 +26,7 @@ A real answer, shortened:
   "verdict": "Caution",
   "reasons": [
     { "level": "ok", "finding": "A practice buy and sell both worked. Buying takes 0% and selling takes 0%." },
-    {
-      "level": "caution",
-      "finding": "Its owner, the contract 0x73feaa1eE314F8c655E354234017bE2193C9E24E, can: mint more. That contract acts only as its own code allows, so look at what it is."
-    },
+    { "level": "caution", "finding": "Its owner, the contract 0x73feaa1eE314F8c655E354234017bE2193C9E24E, can: mint more. That contract acts only as its own code allows, so look at what it is." },
     { "level": "ok", "finding": "Its PancakeSwap v2 pool holds about 14,432,074 USD." }
   ],
   "as_of": { "block": "141472783", "time": "2026-12-25T20:30:26.000Z" }
@@ -38,13 +35,13 @@ A real answer, shortened:
 
 ## How it works
 
-| File                                         | What it does                                                |
-| -------------------------------------------- | ----------------------------------------------------------- |
-| [`agent.ts`](src/agent.ts)                   | The words, the price, and which briefs it takes             |
-| [`trade.ts`](src/trade.ts)                   | The practice buy and sell                                   |
-| [`token.ts`](src/token.ts)                   | The owner, what they can do, the pool, and who can empty it |
-| [`verdict.ts`](src/verdict.ts)               | What counts as a problem                                    |
-| [`TradeProbe.sol`](contracts/TradeProbe.sol) | The small contract that does the practising                 |
+| File | What it does |
+| --- | --- |
+| [`agent.ts`](src/agent.ts) | The words, the price, and which briefs it takes |
+| [`trade.ts`](src/trade.ts) | The practice buy and sell |
+| [`token.ts`](src/token.ts) | The owner, what they can do, the pool, and who can empty it |
+| [`verdict.ts`](src/verdict.ts) | What counts as a problem |
+| [`TradeProbe.sol`](contracts/TradeProbe.sol) | The small contract that does the practising |
 
 Some tokens can be bought and never sold. Reading the code does not always show it, so this one tries. It asks a node to pretend that `TradeProbe` exists and has 0.01 BNB, buys the token, sells it back, and compares what arrived with what was promised. The node answers and forgets. Nothing is deployed, sent or spent.
 

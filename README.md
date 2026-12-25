@@ -25,14 +25,14 @@ That does the work once and prints the answer. It is free, and needs no wallet a
 
 <!-- templates:start, written by npm run templates -- --write -->
 
-|                                                                                                      | Template                                                                                                                       | Reads                                               | Starts at |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | --------- |
-| <a href="templates/starter"><img src="templates/starter/icon.svg" width="44" alt=""></a>             | **[starter](templates/starter)**<br>A whole agent in one short file. It says what a wallet holds. Replace that with your idea. | BNB and four stablecoins                            | $0.05     |
-| <a href="templates/grid-trading"><img src="templates/grid-trading/icon.svg" width="44" alt=""></a>   | **[grid-trading](templates/grid-trading)**<br>A grid sized from a week of real price movement, with every order and fee.       | PancakeSwap v3, Chainlink                           | $0.1      |
-| <a href="templates/health-factor"><img src="templates/health-factor/icon.svg" width="44" alt=""></a> | **[health-factor](templates/health-factor)**<br>How close a Venus loan is to liquidation, and what brings it back.             | Venus Core Pool                                     | $0.1      |
-| <a href="templates/liquidity"><img src="templates/liquidity/icon.svg" width="44" alt=""></a>         | **[liquidity](templates/liquidity)**<br>Which PancakeSwap v3 positions still earn, and how to bring back those that don’t.     | PancakeSwap v3                                      | $0.1      |
-| <a href="templates/token-safety"><img src="templates/token-safety/icon.svg" width="44" alt=""></a>   | **[token-safety](templates/token-safety)**<br>Tests a token with a practice buy and sell before anyone spends money on it.     | PancakeSwap v2, Chainlink, The token’s own contract | $0.05     |
-| <a href="templates/yield"><img src="templates/yield/icon.svg" width="44" alt=""></a>                 | **[yield](templates/yield)**<br>Where a stablecoin earns the most on Venus, after the cost of moving it.                       | Venus Core Pool, PancakeSwap v3                     | $0.1      |
+| | Template | Reads | Price |
+| --- | --- | --- | --- |
+| <a href="templates/starter"><img src="templates/starter/icon.svg" width="44" alt=""></a> | **[starter](templates/starter)**<br>A whole agent in one short file. It says what a wallet holds. Replace that with your idea. | BNB and four stablecoins | $0.05 |
+| <a href="templates/grid-trading"><img src="templates/grid-trading/icon.svg" width="44" alt=""></a> | **[grid-trading](templates/grid-trading)**<br>A grid sized from a week of real price movement, with every order and fee. | PancakeSwap v3, Chainlink | $0.10 |
+| <a href="templates/health-factor"><img src="templates/health-factor/icon.svg" width="44" alt=""></a> | **[health-factor](templates/health-factor)**<br>How close a Venus loan is to liquidation, and what brings it back. | Venus Core Pool | $0.10 |
+| <a href="templates/liquidity"><img src="templates/liquidity/icon.svg" width="44" alt=""></a> | **[liquidity](templates/liquidity)**<br>Which PancakeSwap v3 positions still earn, and how to bring back those that don’t. | PancakeSwap v3 | $0.10 |
+| <a href="templates/token-safety"><img src="templates/token-safety/icon.svg" width="44" alt=""></a> | **[token-safety](templates/token-safety)**<br>Tests a token with a practice buy and sell before anyone spends money on it. | PancakeSwap v2, Chainlink, The token’s own contract | $0.05 |
+| <a href="templates/yield"><img src="templates/yield/icon.svg" width="44" alt=""></a> | **[yield](templates/yield)**<br>Where a stablecoin earns the most on Venus, after the cost of moving it. | Venus Core Pool, PancakeSwap v3 | $0.10 |
 
 ### From the community
 

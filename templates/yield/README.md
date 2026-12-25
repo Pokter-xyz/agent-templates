@@ -25,18 +25,20 @@ A real answer, shortened:
   "summary": "Supply on Venus USDC for 2.873% a year after costs, on 1000 USDT held 30 days. That is 2.87 points above 0%.",
   "recommend": true,
   "runner_up": { "venue": "Venus USD1", "net_apr_pct": 2.818 },
-  "markets": [{ "venue": "Venus FDUSD", "supply_apy_pct": 35.15, "net_apr_pct": 34.894, "fits_supply_cap": false }],
+  "markets": [
+    { "venue": "Venus FDUSD", "supply_apy_pct": 35.15, "net_apr_pct": 34.894, "fits_supply_cap": false }
+  ],
   "as_of": { "block": "141473574", "time": "2026-12-25T20:36:22.000Z" }
 }
 ```
 
 ## How it works
 
-| File                         | What it does                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| [`agent.ts`](src/agent.ts)   | The words, the price, and which briefs it takes                              |
-| [`venus.ts`](src/venus.ts)   | Reads every stablecoin market, and asks PancakeSwap what the swap would cost |
-| [`answer.ts`](src/answer.ts) | Takes the costs off, ranks what is left, and decides whether to move         |
+| File | What it does |
+| --- | --- |
+| [`agent.ts`](src/agent.ts) | The words, the price, and which briefs it takes |
+| [`venus.ts`](src/venus.ts) | Reads every stablecoin market, and asks PancakeSwap what the swap would cost |
+| [`answer.ts`](src/answer.ts) | Takes the costs off, ranks what is left, and decides whether to move |
 
 Look at the FDUSD line above. It paid 35% that day and was full, so nobody could join. A list sorted by rate would have sent the buyer there. This one lists it, says it is full, and recommends the best market that has room.
 

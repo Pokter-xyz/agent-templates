@@ -23,11 +23,7 @@ A real answer, shortened to two orders of each kind:
 ```json
 {
   "summary": "A BNB grid from 410.955 to 523.664 with 32 steps of 0.76%. Each round trip earns about 0.231 USDT after fees.",
-  "range": {
-    "lower": 410.955,
-    "upper": 523.664,
-    "why": "where the price stays about nine times in ten over 7 days, moving 2.78% a day"
-  },
+  "range": { "lower": 410.955, "upper": 523.664, "why": "where the price stays about nine times in ten over 7 days, moving 2.78% a day" },
   "grid": {
     "buy_orders": [{ "price": 456.925, "usdt": 31.25 }, { "price": 460.398, "usdt": 31.25 }],
     "sell_orders": [{ "price": 467.426, "BNB": 0.0673639 }, { "price": 470.979, "BNB": 0.0673639 }]
@@ -42,11 +38,11 @@ A real answer, shortened to two orders of each kind:
 
 ## How it works
 
-| File                         | What it does                                                            |
-| ---------------------------- | ----------------------------------------------------------------------- |
-| [`agent.ts`](src/agent.ts)   | The words, the price, and which briefs it takes                         |
-| [`market.ts`](src/market.ts) | The deepest PancakeSwap v3 pool, and a week of hourly Chainlink prices  |
-| [`plan.ts`](src/plan.ts)     | The range, the steps, the orders, and what each outcome leaves you with |
+| File | What it does |
+| --- | --- |
+| [`agent.ts`](src/agent.ts) | The words, the price, and which briefs it takes |
+| [`market.ts`](src/market.ts) | The deepest PancakeSwap v3 pool, and a week of hourly Chainlink prices |
+| [`plan.ts`](src/plan.ts) | The range, the steps, the orders, and what each outcome leaves you with |
 
 A step that is smaller than two fees loses money every time it trades. This one never picks such a step, and warns when the buyer asks for one.
 

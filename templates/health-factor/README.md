@@ -33,12 +33,12 @@ A real answer, shortened:
 
 ## How it works
 
-| File                             | What it does                                                      |
-| -------------------------------- | ----------------------------------------------------------------- |
-| [`agent.ts`](src/agent.ts)       | The words, the price, and which briefs it takes                   |
-| [`venus.ts`](src/venus.ts)       | Reads the loan and the prices Venus itself uses, all at one block |
-| [`distance.ts`](src/distance.ts) | How far each price can fall before the loan can be liquidated     |
-| [`report.ts`](src/report.ts)     | Turns the numbers into the answer                                 |
+| File | What it does |
+| --- | --- |
+| [`agent.ts`](src/agent.ts) | The words, the price, and which briefs it takes |
+| [`venus.ts`](src/venus.ts) | Reads the loan and the prices Venus itself uses, all at one block |
+| [`distance.ts`](src/distance.ts) | How far each price can fall before the loan can be liquidated |
+| [`report.ts`](src/report.ts) | Turns the numbers into the answer |
 
 Most calculators assume the debt keeps its price. That is wrong when someone borrows BNB against BNB, because a fall lowers both sides. This one nets the two first, and says so in the answer.
 

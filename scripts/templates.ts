@@ -98,6 +98,7 @@ export async function problemsWith(id: string, repo = REPO): Promise<string[]> {
     `category must be one of: ${CATEGORIES.join(', ')}.`,
   );
   must(template.summary.length >= 30 && template.summary.length <= 110, 'summary must be 30 to 110 characters.');
+  must(/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(template.author), 'author must be a GitHub name.');
   must(template.reads.length, 'reads must say where the answer comes from.');
 
   /* package.json */
@@ -180,11 +181,11 @@ export function table(tier: TemplateFile['tier'], repo = REPO): string {
     .map(({ id, summary, reads, author, price }) => {
       const link = `templates/${id}`;
       const by = tier === 'community' ? ` | [${author}](https://github.com/${author})` : '';
-      return `| <a href="${link}"><img src="${link}/icon.svg" width="44" alt=""></a> | **[${id}](${link})**<br>${summary} | ${reads.join(', ')} | $${price}${by} |`;
+      return `| <a href="${link}"><img src="${link}/icon.svg" width="44" alt=""></a> | **[${id}](${link})**<br>${summary} | ${reads.join(', ')} | $${Number(price).toFixed(2)}${by} |`;
     });
   if (!rows.length) return 'None yet. [Yours could be the first.](CONTRIBUTING.md)';
   const by = tier === 'community' ? [' By |', ' --- |'] : ['', ''];
-  return [`| | Template | Reads | Starts at |${by[0]}`, `| --- | --- | --- | --- |${by[1]}`, ...rows].join('\n');
+  return [`| | Template | Reads | Price |${by[0]}`, `| --- | --- | --- | --- |${by[1]}`, ...rows].join('\n');
 }
 
 export function withTables(readme: string, repo = REPO): string {
