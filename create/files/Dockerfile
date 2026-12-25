@@ -5,9 +5,10 @@ COPY package*.json .npmrc ./
 COPY kit ./kit
 RUN npm ci --omit=dev --no-audit --no-fund
 COPY . .
-RUN mkdir -p /data && chown node:node /data
-USER node
+
 # Jobs are remembered in /data. Keep it on a disk that survives a restart.
-VOLUME /data
+# Hosts hand that disk over as root, so it is given to an ordinary user first,
+# and the agent runs as that user.
+RUN mkdir -p /data
 EXPOSE 8080
-CMD ["node", "--disable-warning=ExperimentalWarning", "kit/src/cli.ts", "start"]
+CMD ["sh", "-c", "chown -R node:node /data && exec setpriv --reuid=node --regid=node --init-groups node --disable-warning=ExperimentalWarning kit/src/cli.ts start"]
