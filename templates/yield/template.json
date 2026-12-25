@@ -1,0 +1,17 @@
+{
+  "name": "Yield",
+  "category": "yield",
+  "summary": "Where a stablecoin earns the most on Venus, after the cost of moving it.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.1",
+  "reads": ["Venus Core Pool", "PancakeSwap v3"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": {
+      "Venus Comptroller": "0xfD36E2c2a6789Db23113685031d7F16329158384",
+      "Venus BNB market": "0xA07c5b74C9B40447a954e1466938b865b6BBea36",
+      "PancakeSwap v3 quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997"
+    }
+  }
+}
