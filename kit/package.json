@@ -1,0 +1,21 @@
+{
+  "name": "@pokter/agent-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Signs prices, checks the escrow and delivers, so a template only has to do its own work.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./test": "./src/testing.ts"
+  },
+  "bin": {
+    "agent-kit": "./src/cli.ts"
+  },
+  "dependencies": {
+    "viem": "2.56.1"
+  }
+}
