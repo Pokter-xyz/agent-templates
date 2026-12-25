@@ -1,5 +1,5 @@
 #!/usr/bin/env -S node --disable-warning=ExperimentalWarning
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -11,7 +11,7 @@ import { checkAgent, printFindings } from './check.ts';
 import { type Agent, Refusal } from './define.ts';
 import { runAgent } from './delivery.ts';
 import { asChainId, NETWORKS } from './networks.ts';
-import { register, savedIdentity } from './register.ts';
+import { ownName, register, savedIdentity } from './register.ts';
 import { rehearse } from './rehearse.ts';
 import { createAgentServer } from './server.ts';
 import { agentWallet, chainsFromEnv, createWallet, loadEnv, publicUrlFromEnv } from './wallet.ts';
@@ -36,15 +36,6 @@ async function loadAgent(): Promise<Agent> {
   const module = (await import(pathToFileURL(file).href)) as { default?: Agent };
   if (!module.default?.skill) throw new Error('src/agent.ts must end with: export default defineAgent({ … })');
   return module.default;
-}
-
-/** A template's own name says nothing about your agent, and a registry full of copies helps nobody. */
-function ownName(agent: Agent): void {
-  const { startedFrom } = JSON.parse(readFileSync('package.json', 'utf8')) as { startedFrom?: { name?: string } };
-  if (startedFrom?.name === agent.name)
-    throw new Error(
-      `Give your agent its own name first. In src/agent.ts it is still called “${agent.name}”, like the template.`,
-    );
 }
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {

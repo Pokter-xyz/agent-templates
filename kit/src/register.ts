@@ -37,6 +37,17 @@ export function savedIdentity(folder: string, chainId: ChainId): string | null {
   return (JSON.parse(readFileSync(file, 'utf8')) as { agentId?: string }).agentId ?? null;
 }
 
+/** A template's own name says nothing about your agent, and a registry full of copies helps nobody. */
+export function ownName(agent: Agent, folder = '.'): void {
+  const { startedFrom } = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')) as {
+    startedFrom?: { name?: string };
+  };
+  if (startedFrom?.name === agent.name)
+    throw new Error(
+      `Give your agent its own name first. In src/agent.ts it is still called “${agent.name}”, like the template.`,
+    );
+}
+
 /**
  * Give the agent its public identity, or bring an existing one up to date.
  *
