@@ -20,14 +20,15 @@ Before writing code, tell me in a few lines:
 - what they get back
 - where each number comes from, and what happens when that source is down
 - what it will refuse, and what it will not cover
+- a price, and why
 
 When I agree, change src/ and test/, and leave kit/ alone. Rewrite the name, the
 description, the deliverables, the quality and the example to match what it really
 does. Test the arithmetic with numbers you worked out by hand.
 
 Then run npm run typecheck, npm test, npm run ask with the example, and
-npm run rehearse. Show me the answer it gave. Do not open .env, do not register
-the agent, and do not use the real network.
+npm run rehearse. Show me the answer it gave. Reading the real chain is fine. Do
+not open .env, do not register the agent, and do not send a real transaction.
 ```
 
 ## Get more out of it

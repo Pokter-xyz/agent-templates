@@ -20,7 +20,7 @@ npm test
 npm run rehearse
 ```
 
-A rehearsal plays a whole hire on a private copy of the chain: a buyer pays, your agent delivers, the money is released. No real money moves. It needs [Foundry](https://getfoundry.sh).
+A rehearsal plays a whole hire on a private copy of the chain: a buyer pays, your agent delivers, the money is released. No real money moves. It takes about a minute and needs [Foundry](https://getfoundry.sh).
 
 ## Get it hired
 
