@@ -51,9 +51,10 @@ export const failure = (id: unknown, code: number, message: string, status = 400
  */
 const PRICE_QUESTIONS = [
   /\bstandard deliverable\b/i,
-  /^(?:please )?(?:send |give )?(?:me )?(?:a |your |the )?(?:quote|price|fee|rate)(?: please)?$/i,
-  /^(?:what(?:['’]s| is| are)|how much (?:is|are)) (?:your|the) (?:price|prices|fee|fees|rate|rates)$/i,
-  /^how much(?: (?:do|does|would|will) (?:you|it|this|a job|one job) (?:cost|charge))?$/i,
+  /^(?:please )?(?:(?:send|give) (?:me )?)?(?:a |your |the )?(?:quote|price|fee|rate)(?: me)?(?: a price)?(?: for (?:this|your) (?:agent|service|work))?(?: please)?$/i,
+  /^(?:what(?:'s| is| are)|how much (?:is|are)) (?:your|the) (?:price|fee|rate)s?$/i,
+  /^(?:what|how much)(?: (?:do|does|would|will) (?:you|it|this|a job|one job) (?:cost|charge))$/i,
+  /^how much(?: for (?:a|an|one|your) (?:answer|check|job|plan|quote|report))?$/i,
 ];
 
 /**
@@ -63,7 +64,11 @@ const PRICE_QUESTIONS = [
  * naming no wallet or token would list the agent as having no price.
  */
 export function asksOnlyForPrice(brief: string): boolean {
-  const text = brief.trim().replace(/[\s.?!]+$/, '');
+  const text = brief
+    .trim()
+    .replace(/[\s.?!]+$/, '')
+    .replace(/\s+/g, ' ')
+    .replaceAll('’', "'");
   return !text || PRICE_QUESTIONS.some((question) => question.test(text));
 }
 

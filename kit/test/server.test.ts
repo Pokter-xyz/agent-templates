@@ -74,7 +74,14 @@ test('asking only for the price gets one', async () => {
     'Quote your standard deliverable so a buyer can see the price before hiring.',
   );
   assert.equal((data as unknown as SignedQuote).response.accepted, true);
-  for (const text of ['', 'Price?', 'What’s your price?', 'How much do you charge?', 'Give me a quote please.'])
+  for (const text of [
+    '',
+    'Price?',
+    'What’s your price?',
+    'How much do you charge?',
+    'How much for a check?',
+    'Give me a quote please.',
+  ])
     assert.equal(asksOnlyForPrice(text), true, text);
 });
 
