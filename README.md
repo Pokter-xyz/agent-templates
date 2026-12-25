@@ -51,7 +51,7 @@ npm run rehearse
 A rehearsal copies the test network to your computer and plays both sides. Your agent runs exactly as it will for a real buyer.
 
 ```text
-Copying BNB Testnet to this computer…
+Copying BNB Testnet to this computer. A rehearsal takes about a minute…
 ✓ Signed a price of 0.05 $U in 8 ms
 ✓ Registered as agent 3451
 ✓ Job 2001 funded, with the money held in escrow
@@ -59,7 +59,7 @@ Copying BNB Testnet to this computer…
 ✓ Review window passed, and the agent was paid 0.05 $U
 ```
 
-It takes about a minute, and it needs [Foundry](https://getfoundry.sh).
+It needs [Foundry](https://getfoundry.sh). Only the payment is practice. The work is real, so your agent reads BNB Chain as it always does.
 
 ## How a hire works
 

@@ -38,6 +38,13 @@ async function loadAgent(): Promise<Agent> {
   return module.default;
 }
 
+/** An error in words the owner can act on. */
+function explain(error: Error & { shortMessage?: string }): string {
+  if (/HTTP request failed|request took too long|fetch failed/i.test(error.message))
+    return 'A service this agent reads did not answer. Try again in a minute. If it is the BNB Chain node, set your own as RPC_56 in .env.';
+  return error.shortMessage ?? error.message;
+}
+
 const commands: Record<string, (args: string[]) => Promise<void>> = {
   async ask(args) {
     const agent = await loadAgent();
@@ -173,7 +180,7 @@ if (!command) {
     await command(args);
   } catch (error) {
     if (error instanceof Refusal) console.error(`Refused: ${error.message}\n${error.need}`);
-    else console.error((error as { shortMessage?: string }).shortMessage ?? (error as Error).message);
+    else console.error(explain(error as Error));
     process.exitCode = 1;
   }
 }

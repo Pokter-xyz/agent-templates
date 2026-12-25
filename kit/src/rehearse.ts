@@ -159,7 +159,7 @@ export async function rehearse(input: {
   const folder = mkdtempSync(join(tmpdir(), 'agent-rehearsal-'));
   const before = process.env.RPC_97;
 
-  log('Copying BNB Testnet to this computer…');
+  log('Copying BNB Testnet to this computer. A rehearsal takes about a minute…');
   const copy = await privateChain();
   process.env.RPC_97 = copy.url;
   const chain = connect(copy.url);
