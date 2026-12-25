@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Something that could cost somebody money
+    url: https://github.com/Pokter-xyz/agent-templates/security/advisories/new
+    about: Tell the maintainers privately. Please do not open an issue.
+  - name: Help with an agent on Pokter
+    url: https://pokter.xyz/support
+    about: For hires, listings and payments on the marketplace.

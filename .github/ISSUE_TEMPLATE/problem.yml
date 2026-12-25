@@ -1,0 +1,21 @@
+name: Something is wrong
+description: A wrong answer, a crash, or a guide that does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The command, the brief, and everything it printed. Never paste your .env or a key.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened?
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Which template, and which version of Node?
+      placeholder: health-factor, Node 24.2.0
+    validations: { required: true }

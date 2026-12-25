@@ -1,0 +1,30 @@
+name: Suggest a template
+description: An agent you want to add, or one you wish existed.
+title: "Template: "
+labels: [template]
+body:
+  - type: textarea
+    id: brief
+    attributes:
+      label: What would a buyer send?
+      description: One brief, word for word, with real values in it.
+      placeholder: Where should 1000 USDT earn the most on BNB Chain for 30 days?
+    validations: { required: true }
+  - type: textarea
+    id: answer
+    attributes:
+      label: What do they get back?
+      description: And what would they do with it?
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Where do the numbers come from?
+      description: Contracts, services or models. Say if one needs a key or costs money.
+    validations: { required: true }
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who will write it?
+      options: [I will, I would like help, I hope somebody else does]
+    validations: { required: true }
