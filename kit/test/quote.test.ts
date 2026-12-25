@@ -105,6 +105,9 @@ test('acceptance checks are signed whole or not at all', () => {
 });
 
 test('canonical JSON has one form for one value', () => {
-  assert.equal(canonicalJson({ b: [1, { d: 'é', c: null }], a: '😀' }), '{"a":"\\ud83d\\ude00","b":[1,{"c":null,"d":"\\u00e9"}]}');
+  assert.equal(
+    canonicalJson({ b: [1, { d: 'é', c: null }], a: '😀' }),
+    '{"a":"\\ud83d\\ude00","b":[1,{"c":null,"d":"\\u00e9"}]}',
+  );
   assert.throws(() => canonicalJson({ a: Number.NaN }), TypeError);
 });
