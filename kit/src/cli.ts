@@ -118,8 +118,15 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     const ready = printFindings(
       await checkAgent({ cardUrl, chainId, ...(wallet ? { wallet } : {}), ...(agentId ? { agentId } : {}) }),
     );
-    line(ready ? '\nA buyer can hire this agent.' : '\nA buyer could not hire this agent yet.');
-    if (ready && !agentId) line('Next, give it a public identity: npm run register -- --chain 97');
+    const home = !base.startsWith('https://');
+    line(
+      !ready
+        ? '\nA buyer could not hire this agent yet.'
+        : home
+          ? '\nIt answers as it should. Next, host it so that buyers can reach it.'
+          : '\nA buyer can hire this agent.',
+    );
+    if (ready && !home && !agentId) line(`Next, give it a public identity: npm run register -- --chain ${chainId}`);
     if (!ready) process.exitCode = 1;
   },
 

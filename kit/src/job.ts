@@ -9,6 +9,7 @@ export const ESCROW_ABI = parseAbi([
   'function getJob(uint256 jobId) view returns (Job)',
   'function jobPaymentToken(uint256 jobId) view returns (address)',
   'function submit(uint256 jobId, bytes32 deliverable, bytes optParams)',
+  'error InvalidJob()',
 ]);
 const POLICY_ABI = parseAbi(['function disputeWindow() view returns (uint64)']);
 
@@ -37,6 +38,9 @@ export interface Job {
   deliverBy: number;
 }
 
+/** The escrow has no job with this number. A node that is a little behind says so too, just after one is made. */
+export class NoSuchJob extends Error {}
+
 /** A job as the escrow holds it. Everything here is read from the chain, never from the caller. */
 export async function readJob(chainId: ChainId, id: string): Promise<Job> {
   const network = NETWORKS[chainId];
@@ -46,7 +50,10 @@ export async function readJob(chainId: ChainId, id: string): Promise<Job> {
     client.readContract({ address: network.escrow, abi: ESCROW_ABI, functionName: 'getJob', args }),
     client.readContract({ address: network.escrow, abi: ESCROW_ABI, functionName: 'jobPaymentToken', args }),
     client.readContract({ address: network.policy, abi: POLICY_ABI, functionName: 'disputeWindow' }),
-  ]);
+  ]).catch((error: Error) => {
+    if (error.message.includes('InvalidJob()')) throw new NoSuchJob(`There is no job ${id} on ${network.name}.`);
+    throw error;
+  });
   const deadline = Number(job.expiredAt);
   return {
     id,

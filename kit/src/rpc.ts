@@ -4,6 +4,7 @@ import type { LocalAccount } from 'viem';
 
 import { type Agent, Refusal } from './define.ts';
 import type { Deliveries } from './delivery.ts';
+import { NoSuchJob } from './job.ts';
 import { asChainId, type ChainId, NETWORKS, tokenFor } from './networks.ts';
 import { signQuote } from './quote.ts';
 
@@ -142,8 +143,11 @@ export async function handleRpc(context: RpcContext, body: unknown): Promise<Rpc
       });
     } catch (error) {
       if (error instanceof Refusal) return no(error.message, error.need);
-      log(`notice for job ${jobId} on ${chainId} failed: ${(error as Error).message}`);
-      return failure(id, -32603, 'The job could not be read from the chain. Send the notice again.', 503);
+      const { shortMessage, message } = error as Error & { shortMessage?: string };
+      log(`job ${jobId} on ${chainId} could not be read: ${(shortMessage ?? message).split('\n')[0]}`);
+      return error instanceof NoSuchJob
+        ? failure(id, -32004, `${message} If it was made a moment ago, send the notice again.`, 404)
+        : failure(id, -32603, 'The job could not be read from the chain. Send the notice again.', 503);
     }
   }
 

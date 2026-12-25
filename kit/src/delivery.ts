@@ -1,13 +1,15 @@
 import { type Hex, keccak256, type LocalAccount, stringToHex, toBytes } from 'viem';
 
 import { type Agent, Refusal } from './define.ts';
-import { acceptJob, ESCROW_ABI, type Job, readJob } from './job.ts';
+import { acceptJob, ESCROW_ABI, type Job, NoSuchJob, readJob } from './job.ts';
 import { type ChainId, NETWORKS, reader, sender } from './networks.ts';
 import { canonicalJson } from './quote.ts';
 import type { JobRecord, Store } from './store.ts';
 
 /** Waits between tries when the work or the chain fails for a reason that may pass. */
 const RETRY_SECONDS = [5, 20, 60, 180, 600];
+/** Waits before looking again at a job that is not there, or not paid, yet. */
+const LOOK_AGAIN_SECONDS = [2, 3];
 /** How long a buyer's notice waits for a quick job before it is told the work is under way. */
 const ANSWER_WITHIN_MS = 25_000;
 /** A job given up on can be tried again by a notice that comes this much later. */
@@ -50,6 +52,7 @@ export interface DeliveryOptions {
   publicUrl: string;
   log?: (line: string) => void;
   retrySeconds?: readonly number[];
+  lookAgainSeconds?: readonly number[];
   answerWithinMs?: number;
 }
 
@@ -77,6 +80,7 @@ export class Deliveries {
       escrow: escrowFor(options.account),
       log: () => {},
       retrySeconds: RETRY_SECONDS,
+      lookAgainSeconds: LOOK_AGAIN_SECONDS,
       answerWithinMs: ANSWER_WITHIN_MS,
       ...options,
     };
@@ -92,7 +96,7 @@ export class Deliveries {
    * refused, or still working.
    */
   async notice(chainId: ChainId, jobId: string): Promise<JobRecord> {
-    const { agent, account, store, escrow, answerWithinMs } = this.#options;
+    const { agent, account, store, answerWithinMs } = this.#options;
     const key = `${chainId}-${jobId}`;
     const known = store.read(chainId, jobId);
     const mayTryAgain =
@@ -103,7 +107,7 @@ export class Deliveries {
       return known;
 
     if (!this.#running.has(key)) {
-      const job = await escrow.read(chainId, jobId);
+      const job = await this.#justPaid(chainId, jobId);
       const brief = known?.brief ?? (await acceptJob({ agent, wallet: account.address, chainId, job }));
       /* A second notice may have arrived while the chain was being read. */
       if (!this.#running.has(key))
@@ -140,6 +144,26 @@ export class Deliveries {
     if (job.deliverable.toLowerCase() !== record.hash.toLowerCase()) return null;
     store.write({ ...record, state: 'delivered' });
     return record.delivery;
+  }
+
+  /**
+   * A job the buyer says was just paid for. The node asked may be a block or
+   * two behind the buyer's, so one that looks missing or unpaid is looked at
+   * again before it is refused.
+   */
+  async #justPaid(chainId: ChainId, jobId: string): Promise<Job> {
+    const { lookAgainSeconds } = this.#options;
+    const escrow = this.#options.escrow;
+    for (let look = 0; ; look += 1) {
+      const wait = lookAgainSeconds[look];
+      try {
+        const job = await escrow.read(chainId, jobId);
+        if (job.status !== 'OPEN' || wait === undefined) return job;
+      } catch (error) {
+        if (!(error instanceof NoSuchJob) || wait === undefined) throw error;
+      }
+      await sleep(wait * 1000);
+    }
   }
 
   /** Carry on with whatever was unfinished when the program last stopped. */

@@ -6,6 +6,7 @@ import { keccak256, toBytes } from 'viem';
 import type { Agent } from '../src/define.ts';
 import { Refusal } from '../src/define.ts';
 import { Deliveries, type Escrow } from '../src/delivery.ts';
+import { NoSuchJob } from '../src/job.ts';
 import { Store } from '../src/store.ts';
 import { CHAIN, folder, fundedJob, greeter, pretendEscrow, seller } from './fixtures.ts';
 
@@ -15,7 +16,16 @@ const start = (agent: Agent, escrow: Escrow, where = folder(), over = {}) => {
   return {
     store,
     where,
-    deliveries: new Deliveries({ agent, account: seller, store, escrow, publicUrl, retrySeconds: [0, 0], ...over }),
+    deliveries: new Deliveries({
+      agent,
+      account: seller,
+      store,
+      escrow,
+      publicUrl,
+      retrySeconds: [0, 0],
+      lookAgainSeconds: [0, 0],
+      ...over,
+    }),
   };
 };
 
@@ -147,4 +157,25 @@ test('nothing is sent once the deadline is too close', async () => {
   const record = await start(agent, escrow).deliveries.notice(CHAIN, '7');
   assert.match(record.reason ?? '', /deadline passed/);
   assert.equal(state.sent.length, 0);
+});
+
+test('a job the node has not caught up with is looked at again', async () => {
+  const job = await fundedJob();
+  const { escrow, state } = pretendEscrow(job);
+  let looks = 0;
+  const behind: Escrow = {
+    ...escrow,
+    read: async (chainId, id) => {
+      looks += 1;
+      if (looks === 1) throw new NoSuchJob(`There is no job ${id}.`);
+      return looks === 2 ? { ...job, status: 'OPEN' } : escrow.read(chainId, id);
+    },
+  };
+  assert.equal((await start(greeter().agent, behind).deliveries.notice(CHAIN, '7')).state, 'delivered');
+  assert.equal(state.sent.length, 1);
+
+  const never: Escrow = { ...escrow, read: () => Promise.reject(new NoSuchJob('There is no job 7.')) };
+  await assert.rejects(start(greeter().agent, never).deliveries.notice(CHAIN, '7'), /There is no job 7/);
+  const unpaid: Escrow = { ...escrow, read: async () => ({ ...job, status: 'OPEN' }) };
+  await assert.rejects(start(greeter().agent, unpaid).deliveries.notice(CHAIN, '7'), /open, not funded/);
 });
