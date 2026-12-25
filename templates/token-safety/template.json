@@ -1,0 +1,18 @@
+{
+  "name": "Token safety",
+  "category": "token-safety",
+  "summary": "Tests a token with a practice buy and sell before anyone spends money on it.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.05",
+  "reads": ["PancakeSwap v2", "Chainlink", "The token’s own contract"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": {
+      "PancakeSwap v2 router": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+      "PancakeSwap v2 factory": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73",
+      "Wrapped BNB": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "Chainlink BNB/USD": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE"
+    }
+  }
+}
