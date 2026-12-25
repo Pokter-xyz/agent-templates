@@ -1,0 +1,61 @@
+name: Weekly
+
+# The chain and the protocols change while the code does not. This asks every
+# template a real question, rehearses a hire, and opens an issue when one fails.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    name: List the templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      templates: ${{ steps.list.outputs.templates }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: list
+        run: node scripts/changed.mjs --all >> "$GITHUB_OUTPUT"
+
+  hire:
+    name: Real answer and rehearsal
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        template: ${{ fromJSON(needs.list.outputs.templates) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: npm }
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with: { version: v1.11.0 }
+      - run: npm ci --ignore-scripts
+      - name: Ask it a real question
+        working-directory: templates/${{ matrix.template }}
+        env: { LIVE: "1" }
+        run: npm test || (sleep 60 && npm test)
+      - name: Rehearse a whole hire
+        working-directory: templates/${{ matrix.template }}
+        run: npm run rehearse || (sleep 60 && npm run rehearse)
+      - name: Say that it broke
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TEMPLATE: ${{ matrix.template }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/broken.mjs

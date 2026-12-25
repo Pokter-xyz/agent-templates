@@ -1,0 +1,100 @@
+name: Checks
+
+# pull_request, never pull_request_target: code from a fork runs with no
+# secrets and a token that can only read.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code:
+    name: Code and rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.18", "24"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "${{ matrix.node }}", cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run templates
+      - run: npm test
+
+  changed:
+    name: Find what changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      templates: ${{ steps.list.outputs.templates }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - id: list
+        name: List the templates to rehearse
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/changed.mjs "$BASE" >> "$GITHUB_OUTPUT"
+
+  hire:
+    name: Real answer and rehearsal
+    needs: changed
+    if: needs.changed.outputs.templates != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        template: ${{ fromJSON(needs.changed.outputs.templates) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24", cache: npm }
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with: { version: v1.11.0 }
+      - run: npm ci --ignore-scripts
+      - name: Ask it a real question
+        working-directory: templates/${{ matrix.template }}
+        env: { LIVE: "1" }
+        run: npm test
+      - name: Rehearse a whole hire
+        working-directory: templates/${{ matrix.template }}
+        run: npm run rehearse
+
+  project:
+    name: A new project, in a container
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "24" }
+      - name: Make a project
+        run: node create/create.mjs "$RUNNER_TEMP/my-agent" --template starter
+      - name: Check it
+        working-directory: ${{ runner.temp }}/my-agent
+        run: npm run typecheck && npm test && npm run wallet
+      - name: Run it the way a host would
+        working-directory: ${{ runner.temp }}/my-agent
+        run: |
+          docker build --quiet --tag my-agent .
+          docker run --detach --name my-agent --env-file .env --publish 8080:8080 --volume my-agent-data:/data my-agent
+          for i in $(seq 30); do curl --silent --fail localhost:8080/health && break; sleep 1; done
+          npm run check
+          docker exec my-agent sh -c 'test -w /data/jobs && [ "$(stat -c %U /data/jobs)" = node ]'
