@@ -80,7 +80,7 @@ test('what it says matches the agent, and its packages are pinned and quiet', as
     await problems({ 'template.json': (text) => text.replace('"0.05"', '"0.01"') }),
     /price is “0\.05”.*“0\.01”/,
   );
-  assert.match(await problems({ 'package.json': (text) => text.replace('"2.56.1"', '"^2.56.1"') }), /Pin viem/);
+  assert.match(await problems({ 'package.json': (text) => text.replace(/("viem": ")/, '$1^') }), /Pin viem/);
   const hook = (text: string) => text.replace('"scripts": {', '"scripts": { "postinstall": "node x.js",');
   assert.match(await problems({ 'package.json': hook }), /postinstall.*would run by itself/);
   assert.match(
