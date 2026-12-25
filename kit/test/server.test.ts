@@ -74,9 +74,22 @@ test('asking only for the price gets one', async () => {
     'Quote your standard deliverable so a buyer can see the price before hiring.',
   );
   assert.equal((data as unknown as SignedQuote).response.accepted, true);
-  assert.equal(asksOnlyForPrice('How much for a check?'), true);
-  assert.equal(asksOnlyForPrice(`Price ${TASK}`), false);
-  assert.equal(asksOnlyForPrice('Paint my fence'), false);
+  for (const text of ['', 'Price?', 'What’s your price?', 'How much do you charge?', 'Give me a quote please.'])
+    assert.equal(asksOnlyForPrice(text), true, text);
+});
+
+test('a job that begins like a price question is still checked before it is priced', async () => {
+  const jobs = [
+    'How much would I lose swapping my slisBNB?',
+    'How much does it cost to move 100 USDT?',
+    'Quote me the best yield for my USDT.',
+    'Price of CAKE next week',
+    `Price ${TASK}`,
+    'Paint my fence',
+  ];
+  for (const text of jobs) assert.equal(asksOnlyForPrice(text), false, text);
+  const { data } = await askPrice(endpoint, 97, 'How much would I lose if I did nothing?');
+  assert.equal(data?.accepted, false);
 });
 
 test('it is priced on a chain it works on, or not at all', async () => {

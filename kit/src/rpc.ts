@@ -45,17 +45,26 @@ export const failure = (id: unknown, code: number, message: string, status = 400
 });
 
 /**
+ * The ways to ask what an agent charges, and nothing else. Matched whole, so
+ * a job that happens to begin the same way, like “How much would I lose if I
+ * sold 100 CAKE”, is read as the job it is.
+ */
+const PRICE_QUESTIONS = [
+  /\bstandard deliverable\b/i,
+  /^(?:please )?(?:send |give )?(?:me )?(?:a |your |the )?(?:quote|price|fee|rate)(?: please)?$/i,
+  /^(?:what(?:['’]s| is| are)|how much (?:is|are)) (?:your|the) (?:price|prices|fee|fees|rate|rates)$/i,
+  /^how much(?: (?:do|does|would|will) (?:you|it|this|a job|one job) (?:cost|charge))?$/i,
+];
+
+/**
  * Someone asking what this agent charges, before they have a job for it.
  *
  * Marketplaces ask this to show a price beside your agent. Refusing it for
  * naming no wallet or token would list the agent as having no price.
  */
 export function asksOnlyForPrice(brief: string): boolean {
-  const text = brief.trim();
-  if (!text || /standard deliverable/i.test(text)) return true;
-  return (
-    /^(?:please\s+)?(?:quote|price|what(?:'|’)?s your price|how much)\b/i.test(text) && !/0x[0-9a-fA-F]{40}/.test(text)
-  );
+  const text = brief.trim().replace(/[\s.?!]+$/, '');
+  return !text || PRICE_QUESTIONS.some((question) => question.test(text));
 }
 
 /** Why this agent cannot do a brief, or null when it can. */
