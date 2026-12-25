@@ -19,6 +19,6 @@
   },
   "dependencies": {
     "@pokter/agent-kit": "0.1.0",
-    "viem": "2.56.1"
+    "viem": "2.58.15"
   }
 }
