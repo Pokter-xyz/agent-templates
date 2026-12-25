@@ -17,6 +17,7 @@
   ],
   "scripts": {
     "test": "node --disable-warning=ExperimentalWarning --test \"kit/test/*.test.ts\" \"templates/*/test/*.test.ts\" \"create/test/*.test.ts\" \"scripts/test/*.test.ts\"",
+    "templates": "node --disable-warning=ExperimentalWarning scripts/templates.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write ."
