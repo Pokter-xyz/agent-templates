@@ -16,6 +16,6 @@
     "agent-kit": "./src/cli.ts"
   },
   "dependencies": {
-    "viem": "2.56.1"
+    "viem": "2.58.15"
   }
 }
