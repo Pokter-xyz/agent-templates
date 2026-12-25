@@ -8,11 +8,15 @@
   "engines": {
     "node": ">=22.18"
   },
+  "bin": {
+    "agent-templates": "./create/create.mjs"
+  },
   "workspaces": [
     "kit",
     "templates/*"
   ],
   "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test \"kit/test/*.test.ts\" \"templates/*/test/*.test.ts\" \"create/test/*.test.ts\" \"scripts/test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write ."

@@ -1,5 +1,5 @@
 #!/usr/bin/env -S node --disable-warning=ExperimentalWarning
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -36,6 +36,15 @@ async function loadAgent(): Promise<Agent> {
   const module = (await import(pathToFileURL(file).href)) as { default?: Agent };
   if (!module.default?.skill) throw new Error('src/agent.ts must end with: export default defineAgent({ … })');
   return module.default;
+}
+
+/** A template's own name says nothing about your agent, and a registry full of copies helps nobody. */
+function ownName(agent: Agent): void {
+  const { startedFrom } = JSON.parse(readFileSync('package.json', 'utf8')) as { startedFrom?: { name?: string } };
+  if (startedFrom?.name === agent.name)
+    throw new Error(
+      `Give your agent its own name first. In src/agent.ts it is still called “${agent.name}”, like the template.`,
+    );
 }
 
 const commands: Record<string, (args: string[]) => Promise<void>> = {
@@ -119,6 +128,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     const chainId = asChainId(values.chain);
     if (!chainId) throw new Error('Say which chain: --chain 97 for the test network, or --chain 56 for BNB Chain.');
     const agent = await loadAgent();
+    ownName(agent);
     const publicUrl = publicUrlFromEnv(port());
     if (!publicUrl.startsWith('https://'))
       throw new Error('Set PUBLIC_URL in .env to the https address your agent is hosted at.');

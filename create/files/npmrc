@@ -1,0 +1,2 @@
+# Packages may not run scripts when they are installed.
+ignore-scripts=true

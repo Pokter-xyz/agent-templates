@@ -1,0 +1,6 @@
+node_modules/
+# Your agent's key and its unfinished jobs. Never commit either.
+.env
+data/
+*.log
+.DS_Store
