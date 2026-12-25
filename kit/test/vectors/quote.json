@@ -1,0 +1,392 @@
+{
+  "suite": "quote",
+  "about": "A seller's signed quote envelope, checked against the agent's registered wallet (`agentWallet`), the escrow the buyer funds and the time (`now`, Unix seconds). `form` is how the signature recovered. `sdkAccepts` is bnbagent-sdk 0.6.1 `verifyQuoteSignature`'s verdict with the same escrow and time.",
+  "vectors": [
+    {
+      "id": "valid",
+      "title": "Signed over the hash text by the agent wallet, bound, unexpired",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0x0712b5a0ea8113943f4abffac6c6a4c4f73a3d6c93e4199b81ef02230f0d01c702f046fd82afd9c110d66422f5d87cce5776c438449b1ad9916d505900e296811b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [],
+        "form": "hex-text",
+        "sdkAccepts": true
+      }
+    },
+    {
+      "id": "raw-bytes",
+      "title": "Signed over the 32 raw bytes of the hash",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0xf49a332443800337fb7d7b92d53a6b9c105d5d42eab1435b9168f1913f515599030a504e0f4a27b62620619b87b206c7dc33ca2092864ff9077e946ca0d5f9531b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-SIGNED-RAW-BYTES"
+        ],
+        "form": "raw-bytes",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "other-signer",
+      "title": "Signed by a wallet that is not the agent wallet",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0x288060b80d704550dfd16b5c92d063611a92e61c39c10f4781ddf79c53ae119305ea1a8cd924243d3da2b86337eac16c38dbee4b3169a4114ff4731383772b521c"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-SIGNER"
+        ],
+        "form": null,
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "price-altered",
+      "title": "The price changed after signing",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "1000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0x0712b5a0ea8113943f4abffac6c6a4c4f73a3d6c93e4199b81ef02230f0d01c702f046fd82afd9c110d66422f5d87cce5776c438449b1ad9916d505900e296811b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-HASH"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "wrong-chain",
+      "title": "Signed for the testnet, funded on mainnet",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 97,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdfee4fdb0a11a4436172b43d52a00302bc1c3e2592922866f5aff278c2f87166",
+          "provider_sig": "0x7868b22f99b3e6e0bcff99e6517319e13f21ee2d3c2494c6fe0b1facb7b5e69a49162b8e708d5be7d23eb9a91966d51453f52d0ed1f5cc2b4ce8d00383f2d5b31b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-DOMAIN"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "wrong-escrow",
+      "title": "Signed for another escrow contract on the same chain",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0x1111111111111111111111111111111111111111",
+          "negotiation_hash": "0x8dada6b9741b5aded72299bdd27f1044a13781b097a72dec7695bfbfb312aa48",
+          "provider_sig": "0x62aed55054fd2181ed4ce2c183e123bb74366b8550414d30813648acd4d1a7de0d872851d221c60b7be8da218c857008cbf211889c2f71e25397a5b2c2762c741c"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-DOMAIN"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "unbound",
+      "title": "Bound to no chain or escrow",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "negotiation_hash": "0xdf22ae2eb650525fcf5fa74d19810305d4abf4ff1f2c8cb22828c51c51904049",
+          "provider_sig": "0x08d14b26fda4ce2cd0216a22f6247410209a84b8cfccf076a041d3a180dff9021ec79eb5fc3997bd731924f45a7f833da286e2b0fe0b532dcec2add38efbb71d1b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-UNBOUND"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "expired",
+      "title": "Checked at its expiry time",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0x0712b5a0ea8113943f4abffac6c6a4c4f73a3d6c93e4199b81ef02230f0d01c702f046fd82afd9c110d66422f5d87cce5776c438449b1ad9916d505900e296811b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793535240
+      },
+      "expected": {
+        "findings": [
+          "NEG-EXPIRED"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": false
+      }
+    },
+    {
+      "id": "number-price",
+      "title": "The price as a JSON number",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": 2,
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xc6845b2fe8309bf923e1f3b6035aae3e3a743efe5390e50671c8339796b7bca5",
+          "provider_sig": "0xf6ecb746acd579b62d5bdb228cb1b78fbe4f66d5ae71cc0c82902a0a133957c32db88adc4665b9b610d224c4e26052e6300de6609b1ecdee6f7a0928830c24641c"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400
+      },
+      "expected": {
+        "findings": [
+          "NEG-NUMBER-PRICE"
+        ],
+        "form": "hex-text",
+        "sdkAccepts": true
+      }
+    },
+    {
+      "id": "other-task",
+      "title": "A valid quote for a different brief than the one sent",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6",
+          "negotiation_hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f",
+          "provider_sig": "0x0712b5a0ea8113943f4abffac6c6a4c4f73a3d6c93e4199b81ef02230f0d01c702f046fd82afd9c110d66422f5d87cce5776c438449b1ad9916d505900e296811b"
+        },
+        "agentWallet": "0xA6AB9bCA83A2853251b0d9Be9642df47E84694A0",
+        "escrow": {
+          "chainId": 56,
+          "verifyingContract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "now": 1793534400,
+        "sentTask": "Report the health factor of 0x2222222222222222222222222222222222222222 on BNB Chain."
+      },
+      "expected": {
+        "findings": [
+          "NEG-HASH"
+        ],
+        "form": "hex-text"
+      }
+    }
+  ]
+}

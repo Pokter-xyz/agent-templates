@@ -1,0 +1,485 @@
+{
+  "suite": "negotiation-hash",
+  "about": "What the negotiation hash covers (`content`), its canonical JSON, and keccak256 of that text. `content` is null when the envelope is not an accepted, priced quote. Matches bnbagent-sdk 0.6.1 (`buildDescriptionContent`, `canonicalJson`).",
+  "vectors": [
+    {
+      "id": "bound",
+      "title": "A quote bound to the BNB Chain escrow, with an expiry",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f"
+      }
+    },
+    {
+      "id": "non-ascii",
+      "title": "A curly apostrophe in the task is escaped as \\u2019",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Check the wallet’s Venus position."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Check the wallet’s Venus position.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Check the wallet\\u2019s Venus position.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xa4abd18fe89abd731010a84f099356dfef275ee1adc36a502afac605a43c2099"
+      }
+    },
+    {
+      "id": "astral",
+      "title": "A character outside the BMP is escaped as its two UTF-16 halves",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Ship it 🚀"
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Ship it 🚀",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Ship it \\ud83d\\ude80\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0x8ec8f744b49c4313773bfa31ac42137f4f507272f3b425f07272b669994c7f29"
+      }
+    },
+    {
+      "id": "brackets",
+      "title": "Square brackets in free text become parentheses",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report [urgent]: health factor of my wallet."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report (urgent): health factor of my wallet.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report (urgent): health factor of my wallet.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xbf6e65cfac28fd262d3260ed7fee6547440daac5a259d2009aa27c18d097a891"
+      }
+    },
+    {
+      "id": "control-characters",
+      "title": "Control characters are dropped, except tab and newline",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Line one\nLine\ttwo\u0007"
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Line one\nLine\ttwo",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Line one\\nLine\\ttwo\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xd4c5ca24a51d9a0f25611c48e0b5eb123e330d38bd475bb0d8a2ee6ef16a53ad"
+      }
+    },
+    {
+      "id": "success-criteria",
+      "title": "success_criteria are hashed, each cleaned like the task",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955",
+              "success_criteria": [
+                "Health factor to 4 decimals",
+                "Block number [stated]"
+              ]
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block.",
+            "success_criteria": [
+              "Health factor to 4 decimals",
+              "Block number (stated)"
+            ]
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\",\"success_criteria\":[\"Health factor to 4 decimals\",\"Block number (stated)\"]},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0x676c4019db5e12c409d395cab751bb3ee17fc3a171eedcd4273bf323b5c2c7ff"
+      }
+    },
+    {
+      "id": "success-criteria-empty",
+      "title": "An empty success_criteria is left out, not hashed as []",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955",
+              "success_criteria": []
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f"
+      }
+    },
+    {
+      "id": "unbound",
+      "title": "No chain_id or verifying_contract",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240
+        },
+        "canonical": "{\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"version\":1}",
+        "hash": "0xdf22ae2eb650525fcf5fa74d19810305d4abf4ff1f2c8cb22828c51c51904049"
+      }
+    },
+    {
+      "id": "contract-lower-case",
+      "title": "verifying_contract in lower case is checksummed before hashing",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xea4daa3100a767e86fded867729ae7446476eba6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f"
+      }
+    },
+    {
+      "id": "expiry-in-response",
+      "title": "quote_expires_at given inside the response",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "2000000000000000000",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            },
+            "quote_expires_at": 1793535240
+          },
+          "negotiated_at": 1793534340,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": {
+          "version": 1,
+          "negotiated_at": 1793534340,
+          "task": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.",
+          "terms": {
+            "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+            "quality_standards": "Every figure read on chain at a stated block."
+          },
+          "price": "2000000000000000000",
+          "currency": "0x55d398326f99059fF775485246999027B3197955",
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        },
+        "canonical": "{\"chain_id\":56,\"currency\":\"0x55d398326f99059fF775485246999027B3197955\",\"negotiated_at\":1793534340,\"price\":\"2000000000000000000\",\"quote_expires_at\":1793535240,\"task\":\"Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain.\",\"terms\":{\"deliverables\":\"A JSON report: health factor, collateral and debt per market, each with its block.\",\"quality_standards\":\"Every figure read on chain at a stated block.\"},\"verifying_contract\":\"0xEa4DAa3100A767e86FDed867729ae7446476EBA6\",\"version\":1}",
+        "hash": "0xdd24e1cbb9572beee85259e283232cd1ac42f1be5d7f1708988c118f1fb39f4f"
+      }
+    },
+    {
+      "id": "rejected",
+      "title": "A declined negotiation has no signed content",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": false,
+            "reason": "Needs a wallet address",
+            "reason_code": "missing_input"
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": null,
+        "canonical": null,
+        "hash": null
+      }
+    },
+    {
+      "id": "no-price",
+      "title": "An accepted response without a price has no signed content",
+      "input": {
+        "envelope": {
+          "request": {
+            "task_description": "Report the health factor of 0x1111111111111111111111111111111111111111 on BNB Chain."
+          },
+          "response": {
+            "accepted": true,
+            "terms": {
+              "deliverables": "A JSON report: health factor, collateral and debt per market, each with its block.",
+              "quality_standards": "Every figure read on chain at a stated block.",
+              "price": "",
+              "currency": "0x55d398326f99059fF775485246999027B3197955"
+            }
+          },
+          "negotiated_at": 1793534340,
+          "quote_expires_at": 1793535240,
+          "chain_id": 56,
+          "verifying_contract": "0xEa4DAa3100A767e86FDed867729ae7446476EBA6"
+        }
+      },
+      "expected": {
+        "content": null,
+        "canonical": null,
+        "hash": null
+      }
+    }
+  ]
+}
