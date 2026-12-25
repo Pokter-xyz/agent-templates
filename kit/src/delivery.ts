@@ -166,10 +166,20 @@ export class Deliveries {
     }
   }
 
-  /** Carry on with whatever was unfinished when the program last stopped. */
+  /**
+   * Carry on with whatever was unfinished when the program last stopped, and
+   * with jobs it gave up on for a reason that may have passed, like a wallet
+   * that had no BNB for the fee.
+   */
   resume(): number {
-    const unfinished = this.#options.store.unfinished();
-    for (const record of unfinished) this.#start(record);
+    const { store } = this.#options;
+    const unfinished = store.unfinished();
+    for (const record of unfinished)
+      this.#start(
+        record.state === 'refused'
+          ? store.write({ ...record, state: record.delivery ? 'sending' : 'working' })
+          : record,
+      );
     return unfinished.length;
   }
 

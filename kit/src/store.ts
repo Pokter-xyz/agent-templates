@@ -67,6 +67,11 @@ export class Store {
     return readdirSync(this.folder)
       .filter((name) => /^\d+-\d+\.json$/.test(name))
       .map((name) => JSON.parse(readFileSync(join(this.folder, name), 'utf8')) as JobRecord)
-      .filter((record) => record.state === 'working' || record.state === 'sending');
+      .filter(
+        ({ state, final, deliverBy }) =>
+          state === 'working' ||
+          state === 'sending' ||
+          (state === 'refused' && !final && deliverBy > Date.now() / 1000),
+      );
   }
 }

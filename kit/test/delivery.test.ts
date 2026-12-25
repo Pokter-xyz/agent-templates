@@ -105,7 +105,7 @@ test('after a restart the saved answer is sent, not made again', async () => {
   const first = start(agent, broken, folder(), { retrySeconds: [] });
   await first.deliveries.notice(CHAIN, '7');
   const saved = first.store.read(CHAIN, '7');
-  first.store.write({ ...saved!, state: 'sending' });
+  assert.equal(saved?.state, 'refused');
 
   const second = start(agent, escrow, first.where);
   assert.equal(second.deliveries.resume(), 1);
@@ -178,4 +178,12 @@ test('a job the node has not caught up with is looked at again', async () => {
   await assert.rejects(start(greeter().agent, never).deliveries.notice(CHAIN, '7'), /There is no job 7/);
   const unpaid: Escrow = { ...escrow, read: async () => ({ ...job, status: 'OPEN' }) };
   await assert.rejects(start(greeter().agent, unpaid).deliveries.notice(CHAIN, '7'), /open, not funded/);
+});
+
+test('a job refused for good is not taken up again after a restart', async () => {
+  const { escrow } = pretendEscrow(await fundedJob());
+  const { agent } = greeter(() => Promise.reject(new Refusal('There is no such wallet.', 'Send another one.')));
+  const first = start(agent, escrow);
+  assert.equal((await first.deliveries.notice(CHAIN, '7')).final, true);
+  assert.equal(start(agent, escrow, first.where).deliveries.resume(), 0);
 });
