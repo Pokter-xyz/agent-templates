@@ -1,0 +1,19 @@
+{
+  "name": "Grid plan",
+  "category": "grid-trading",
+  "summary": "A grid sized from a week of real price movement, with every order and fee.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.1",
+  "reads": ["PancakeSwap v3", "Chainlink"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": {
+      "PancakeSwap v3 factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "Chainlink BNB/USD": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE",
+      "Chainlink ETH/USD": "0x9ef1B8c0E4F7dc8bF5719Ea496883DC6401d5b2e",
+      "Chainlink BTC/USD": "0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf",
+      "Chainlink CAKE/USD": "0xB6064eD41d4f67e353768aA239cA86f4F73665a1"
+    }
+  }
+}

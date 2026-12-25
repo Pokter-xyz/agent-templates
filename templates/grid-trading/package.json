@@ -1,0 +1,24 @@
+{
+  "name": "grid-trading",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plans a grid for BNB, ETH, BTC or CAKE from a week of real price movement.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "ask": "agent-kit ask",
+    "rehearse": "agent-kit rehearse",
+    "wallet": "agent-kit wallet",
+    "start": "agent-kit start",
+    "check": "agent-kit check",
+    "register": "agent-kit register",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@pokter/agent-kit": "0.1.0",
+    "viem": "2.56.1"
+  }
+}
