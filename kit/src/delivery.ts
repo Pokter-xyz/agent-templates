@@ -174,7 +174,9 @@ export class Deliveries {
       } catch (error) {
         const stop = (reason: string, need: string, final: boolean) => {
           log(`job ${record.jobId} on ${record.chainId}: not delivered. ${reason}`);
-          return store.write({ ...record, state: 'refused', reason, need, final });
+          /* From what was saved last: a transaction may have gone out since `record` was read. */
+          const latest = store.read(record.chainId, record.jobId) ?? record;
+          return store.write({ ...latest, state: 'refused', reason, need, final });
         };
         if (error instanceof Refusal) return stop(error.message, error.need, true);
         const wait = retrySeconds[attempt];

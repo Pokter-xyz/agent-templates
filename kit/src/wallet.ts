@@ -24,10 +24,10 @@ export function agentWallet(): PrivateKeyAccount {
  */
 export function createWallet(file = '.env'): PrivateKeyAccount {
   const before = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  if (/^\s*AGENT_PRIVATE_KEY\s*=\s*\S/m.test(before))
+  if (/^[ \t]*AGENT_PRIVATE_KEY[ \t]*=[ \t]*\S/m.test(before))
     throw new Error(`${file} already holds a wallet. Nothing was changed.`);
   const key = generatePrivateKey();
-  const kept = before.replace(/^\s*AGENT_PRIVATE_KEY\s*=.*\n?/m, '');
+  const kept = before.replace(/^[ \t]*AGENT_PRIVATE_KEY[ \t]*=.*\n?/m, '');
   if (!before) closeSync(openSync(file, 'wx', 0o600));
   writeFileSync(file, `${kept}${kept && !kept.endsWith('\n') ? '\n' : ''}AGENT_PRIVATE_KEY=${key}\n`, { mode: 0o600 });
   return privateKeyToAccount(key);

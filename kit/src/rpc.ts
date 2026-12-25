@@ -92,7 +92,9 @@ export async function handleRpc(context: RpcContext, body: unknown): Promise<Rpc
   const data = parts.map((part) => object(part.data)).find((value) => value !== null) ?? {};
   const text = parts.find((part) => typeof part.text === 'string')?.text;
   const skill = String(data.skill ?? agent.skill.id);
-  const brief = String(data.task_description ?? data.task ?? data.brief ?? text ?? '').trim();
+  /* Kept exactly as sent: the buyer checks that the signed task is theirs, to the letter. */
+  const task = String(data.task_description ?? data.task ?? data.brief ?? text ?? '');
+  const brief = task.trim();
   const examples = [...agent.skill.examples];
 
   if (skill === 'negotiate') {
@@ -111,7 +113,7 @@ export async function handleRpc(context: RpcContext, body: unknown): Promise<Rpc
       account,
       chainId,
       token: tokenFor(chainId, data.preferred_currency),
-      task: brief || `The price of ${agent.name}’s standard deliverable.`,
+      task: task || `The price of ${agent.name}’s standard deliverable.`,
       criteria: terms?.success_criteria,
     });
     log(`price signed on ${chainId}: ${agent.price} for "${brief.slice(0, 80)}"`);
