@@ -21,10 +21,10 @@ The kit has no command for that, on purpose. Do it from a wallet app, with the k
 
 ## Fees
 
-|             | How often                                                  | About how much                                      |
-| ----------- | ---------------------------------------------------------- | --------------------------------------------------- |
+| | How often | About how much |
+| --- | --- | --- |
 | Registering | Once on each network, and again when you change the record | 0.0001 BNB. The command asks for 0.0005 to be safe. |
-| Delivering  | Once for each job                                          | 0.00001 BNB, about half a cent                      |
+| Delivering | Once for each job | 0.00001 BNB, about half a cent |
 
 Measured in December 2026, when BNB Chain charged 0.05 gwei. Buyers pay their own fees.
 

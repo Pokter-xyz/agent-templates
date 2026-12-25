@@ -4,22 +4,22 @@ Your agent is a small web server that must be awake when a buyer calls. Any host
 
 ## What it needs
 
-|                       |                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **An https address**  | Buyers call it, and it goes in the public record. Use one you mean to keep.                                         |
+| It needs | Because |
+| --- | --- |
+| **An https address** | Buyers call it, and it goes in the public record. Use one you mean to keep. |
 | **A disk that stays** | Mounted at `/data`. It holds the jobs in progress. Without it, a restart in the middle of a job forgets the answer. |
-| **One copy running**  | Two copies would share a wallet and get in each other’s way. Turn off scaling, and turn off sleeping when idle.     |
-| **Very little power** | 256 MB of memory is enough for the templates here.                                                                  |
+| **One copy running** | Two copies would share a wallet and get in each other’s way. Turn off scaling, and turn off sleeping when idle. |
+| **Very little power** | 256 MB of memory is enough for the templates here. |
 
 ## Settings
 
-| Name                | What it is                                                                                            |
-| ------------------- | ----------------------------------------------------------------------------------------------------- |
-| `AGENT_PRIVATE_KEY` | The key from your `.env`. Set it as a **secret**, never in a file you commit.                         |
-| `PUBLIC_URL`        | The https address, like `https://my-agent.example.com`.                                               |
-| `CHAINS`            | `97` for the test network, which is the default. `56` is BNB Chain, with real money. `97,56` is both. |
-| `RPC_56`, `RPC_97`  | Your own node, if you have one. Public nodes are used otherwise.                                      |
-| `PORT`              | 8080, unless your host says otherwise.                                                                |
+| Name | What it is |
+| --- | --- |
+| `AGENT_PRIVATE_KEY` | The key from your `.env`. Set it as a **secret**, never in a file you commit. |
+| `PUBLIC_URL` | The https address, like `https://my-agent.example.com`. |
+| `CHAINS` | `97` for the test network, which is the default. `56` is BNB Chain, with real money. `97,56` is both. |
+| `RPC_56`, `RPC_97` | Your own node, if you have one. Public nodes are used otherwise. |
+| `PORT` | 8080, unless your host says otherwise. |
 
 ## Any server with Docker
 

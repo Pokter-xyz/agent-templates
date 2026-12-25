@@ -30,13 +30,13 @@ These checks catch mistakes. Somebody determined could get around them, which is
 
 ## What a person checks
 
-|            | The question                                                                                         |
-| ---------- | ---------------------------------------------------------------------------------------------------- |
-| **Useful** | Would somebody pay for this answer? Who, and what would they do next?                                |
-| **True**   | Are the numbers right? We work one out by hand, and compare another with the source.                 |
+| | The question |
+| --- | --- |
+| **Useful** | Would somebody pay for this answer? Who, and what would they do next? |
+| **True** | Are the numbers right? We work one out by hand, and compare another with the source. |
 | **Honest** | When a read fails, does it say so, or fill the gap with a guess? Does it say what it does not cover? |
-| **Clear**  | Can somebody new find where to change it in ten minutes?                                             |
-| **Plain**  | Does a buyer understand the words without knowing how it was made?                                   |
+| **Clear** | Can somebody new find where to change it in ten minutes? |
+| **Plain** | Does a buyer understand the words without knowing how it was made? |
 
 All five have to be yes. When one is not, we say which, and what would change it.
 
@@ -50,9 +50,9 @@ All five have to be yes. When one is not, we say which, and what would change it
 
 ## The two kinds
 
-|               |                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------- |
-| **Pokter**    | Written and looked after by the Pokter team.                                          |
+| Kind | Who is behind it |
+| --- | --- |
+| **Pokter** | Written and looked after by the Pokter team. |
 | **Community** | Written and looked after by the person named beside it. We read it before it went in. |
 
 Both follow the same rules. Neither has been audited, and being here does not mean that we vouch for an agent somebody makes from it.
