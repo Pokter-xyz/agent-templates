@@ -1,5 +1,5 @@
 {
-  "name": "Grid plan",
+  "name": "Grid Planner",
   "category": "grid-trading",
   "summary": "A grid sized from a week of real price movement, with every order and fee.",
   "tier": "pokter",

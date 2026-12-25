@@ -1,5 +1,5 @@
 {
-  "name": "Health factor",
+  "name": "Loan Health",
   "category": "health-factor",
   "summary": "How close a Venus loan is to liquidation, and what brings it back.",
   "tier": "pokter",

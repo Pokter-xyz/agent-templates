@@ -1,0 +1,18 @@
+{
+  "name": "Wallet Contents",
+  "category": "none",
+  "summary": "A whole agent in one short file. It says what a wallet holds. Replace that with your idea.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.05",
+  "reads": ["BNB and four stablecoins"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": {
+      "USDT": "0x55d398326f99059fF775485246999027B3197955",
+      "USDC": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+      "USD1": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+      "U": "0xcE24439F2D9C6a2289F741120FE202248B666666"
+    }
+  }
+}

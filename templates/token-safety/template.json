@@ -1,5 +1,5 @@
 {
-  "name": "Token safety",
+  "name": "Token Check",
   "category": "token-safety",
   "summary": "Tests a token with a practice buy and sell before anyone spends money on it.",
   "tier": "pokter",

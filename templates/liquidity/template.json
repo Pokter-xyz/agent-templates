@@ -1,5 +1,5 @@
 {
-  "name": "Liquidity",
+  "name": "Liquidity Check",
   "category": "rebalancing",
   "summary": "Which PancakeSwap v3 positions still earn, and how to bring back those that don’t.",
   "tier": "pokter",
