@@ -10,7 +10,7 @@ The part of every agent that is the same. It is copied into your project as `kit
 | --- | --- |
 | `name` | Your agent’s own name. The kit will not register it under the template’s. |
 | `version` | Yours to count. |
-| `category` | `health-factor`, `yield`, `rebalancing`, `grid-trading`, `token-safety`, `research`, `trading`, `content`, or `none`. |
+| `category` | `health-factor` (how safe a loan is), `yield`, `rebalancing` (liquidity positions, and what to move), `grid-trading`, `token-safety`, `research`, `trading`, `content`, or `none`. |
 | `description` | One paragraph: what it covers, what it needs, what it returns, what it cannot do. |
 | `price` | One job, in dollars, as text: `'0.1'`. |
 | `skill` | An `id` like `venus_health`, a name, a description, tags, and `examples`. |
@@ -43,7 +43,7 @@ Does the work and returns plain JSON values. Put a one-line `summary` first.
 | `now` | The time the work began. |
 | `signal` | Stops slow work at the time limit. Pass it to `fetch`. |
 
-Throw a `Refusal` when the job turns out to be impossible. Nothing is delivered, and the buyer gets the money back. Throw anything else when it may work later, and the kit tries again.
+Throw a `Refusal` when the job turns out to be impossible. That is final: nothing is delivered, and the buyer gets the money back. When something is only down for now, let its error through. The kit tries again five times, over about a quarter of an hour.
 
 ## Helpers
 

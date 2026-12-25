@@ -97,7 +97,11 @@ const transportFor = (chainId: ChainId) =>
 
 const readers = new Map<string, PublicClient>();
 
-/** A client that reads a chain. Calls made together are sent as one request. */
+/**
+ * A client that reads a chain. Calls made together are sent as one request,
+ * which a node limits by the work in it. Hundreds of plain reads are fine.
+ * Heavy ones, like quotes for a swap, are better asked a few at a time.
+ */
 export function reader(chainId: ChainId): PublicClient {
   const key = `${chainId} ${nodesFor(chainId).join()}`;
   const known = readers.get(key);

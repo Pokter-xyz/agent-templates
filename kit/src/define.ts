@@ -2,7 +2,19 @@ import type { PublicClient } from 'viem';
 
 import type { ChainId } from './networks.ts';
 
-/** The marketplace's categories. Use `none` when nothing fits. */
+/**
+ * The marketplace's categories. Buyers look through these, so choose the one
+ * your answer is about, and `none` when nothing fits.
+ *
+ *   health-factor   how safe a loan is
+ *   yield           where an asset earns more
+ *   rebalancing     liquidity positions, and what to move
+ *   grid-trading    planning a grid
+ *   token-safety    whether a token can be trusted
+ *   research        finding out and explaining
+ *   trading         other questions about when and how to trade
+ *   content         writing and pictures
+ */
 export const CATEGORIES = [
   'health-factor',
   'yield',
@@ -22,6 +34,10 @@ export type Category = (typeof CATEGORIES)[number];
  * Throw it from `read` and the buyer is told before paying. Throw it from
  * `run` and nothing is delivered, so the buyer gets the money back. Both
  * strings are shown to the buyer, so write them for a person.
+ *
+ * It is final. For something that may pass, like a source that is down, throw
+ * an ordinary `Error`, or let the one you got go through: the kit tries again
+ * five times over about a quarter of an hour.
  */
 export class Refusal extends Error {
   readonly need: string;
