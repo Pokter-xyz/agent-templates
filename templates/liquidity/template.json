@@ -1,0 +1,17 @@
+{
+  "name": "Liquidity",
+  "category": "rebalancing",
+  "summary": "Which PancakeSwap v3 positions still earn, and how to bring back those that don’t.",
+  "tier": "pokter",
+  "author": "Pokter-xyz",
+  "price": "0.1",
+  "reads": ["PancakeSwap v3"],
+  "talksTo": {
+    "hosts": [],
+    "contracts": {
+      "PancakeSwap v3 positions": "0x46A15B0b27311cedF172AB29E4f4766fbE7F4364",
+      "PancakeSwap v3 farm": "0x556B9306565093C855AEA9AE92A594704c2Cd59e",
+      "PancakeSwap v3 factory": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865"
+    }
+  }
+}
