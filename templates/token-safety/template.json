@@ -5,7 +5,7 @@
   "tier": "pokter",
   "author": "Pokter-xyz",
   "price": "0.05",
-  "reads": ["PancakeSwap v2", "Chainlink", "The token’s own contract"],
+  "reads": ["PancakeSwap v2", "Chainlink", "the token itself"],
   "talksTo": {
     "hosts": [],
     "contracts": {

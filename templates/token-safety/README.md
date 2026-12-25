@@ -2,7 +2,7 @@
 
 # Token safety
 
-Tests a token before anyone spends money on it. It practises a real buy and a real sell, inside one read of the chain, and says Safe, Caution or Avoid with every reason.
+Tests a token before anyone spends money on it. It practises buying and selling it, inside one read of the chain, and says Safe, Caution or Avoid with every reason.
 
 ```bash
 npx github:Pokter-xyz/agent-templates my-agent --template token-safety

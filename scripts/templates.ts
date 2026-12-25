@@ -181,11 +181,15 @@ export function table(tier: TemplateFile['tier'], repo = REPO): string {
     .map(({ id, summary, reads, author, price }) => {
       const link = `templates/${id}`;
       const by = tier === 'community' ? ` | [${author}](https://github.com/${author})` : '';
-      return `| <a href="${link}"><img src="${link}/icon.svg" width="44" alt=""></a> | **[${id}](${link})**<br>${summary} | ${reads.join(', ')} | $${Number(price).toFixed(2)}${by} |`;
+      return `| <a href="${link}"><img src="${link}/icon.svg" width="48" alt=""></a> | **[${id}](${link})**<br>${summary} | ${reads.join(', ')} | $${Number(price).toFixed(2)}${by} |`;
     });
   if (!rows.length) return 'None yet. [Yours could be the first.](CONTRIBUTING.md)';
   const by = tier === 'community' ? [' By |', ' --- |'] : ['', ''];
-  return [`| | Template | Reads | Price |${by[0]}`, `| --- | --- | --- | --- |${by[1]}`, ...rows].join('\n');
+  return [
+    `| ${'&nbsp;'.repeat(12)} | Template | Reads | Price |${by[0]}`,
+    `| --- | --- | --- | --- |${by[1]}`,
+    ...rows,
+  ].join('\n');
 }
 
 export function withTables(readme: string, repo = REPO): string {
